@@ -1,0 +1,125 @@
+import type { Service } from '@/types';
+
+export const SERVICES: Service[] = [
+  {
+    id: 'vehicle-registration',
+    title: 'Vehicle Registration (Tokunbo)',
+    description: 'Full registration service for imported (Tokunbo) vehicles including plate number, proof of ownership, and insurance.',
+    requirements: [
+      'Custom duty paper',
+      'Receipt of purchase',
+    ],
+    covers: [
+      'Plate number',
+      'Proof of ownership',
+      'Allocation of registration number',
+      'Vehicle license',
+      'Insurance',
+    ],
+    optional: ['Hackney permit (additional cost)'],
+    price: 0,
+    priceLabel: 'Contact for pricing',
+  },
+  {
+    id: 'change-of-ownership',
+    title: 'Change of Ownership',
+    description: 'New registration for Nigerian used vehicles with complete ownership transfer documentation.',
+    requirements: [
+      "Previous owner's document",
+      'Receipt of purchase',
+      'Affidavit for sales transaction',
+    ],
+    covers: [
+      'New plate number',
+      'Proof of ownership',
+      'Allocation of registration number',
+      'Road worthiness',
+      'Insurance',
+    ],
+    optional: ['Hackney permit (additional cost)'],
+    price: 0,
+    priceLabel: 'Contact for pricing',
+  },
+  {
+    id: 'documentation-renewal',
+    title: 'Vehicle Documentation Renewal',
+    description: 'Renew your vehicle documentation including license, insurance, proof of ownership, and more.',
+    covers: [
+      'Vehicle license',
+      'Insurance',
+      'Proof of ownership',
+      'Allocation of registration number',
+    ],
+    price: 0,
+    priceLabel: 'Contact for pricing',
+  },
+  {
+    id: 'drivers-license-fresh',
+    title: "Driver's License (Fresh Application)",
+    description: 'Apply for your first Nigerian driver\'s license. Processing takes 26 days. Biometrics required at our office.',
+    notice: 'Processing takes 26 days. Applicant must visit our office for biometrics capture.',
+    formFields: [
+      { name: 'surname', label: 'Surname', type: 'text', required: true },
+      { name: 'firstName', label: 'First Name', type: 'text', required: true },
+      { name: 'otherName', label: 'Other Name', type: 'text', required: false },
+      { name: 'dateOfBirth', label: 'Date of Birth', type: 'date', required: true },
+      { name: 'phone', label: 'Phone Number', type: 'tel', required: true },
+      { name: 'address', label: 'Address', type: 'text', required: true },
+      { name: 'stateOfOrigin', label: 'State of Origin', type: 'text', required: true },
+      { name: 'lga', label: 'LGA', type: 'text', required: true },
+      { name: 'bloodGroup', label: 'Blood Group', type: 'select', required: true, options: ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] },
+      { name: 'motherMaidenName', label: "Mother's Maiden Name", type: 'text', required: true },
+    ],
+    price: 0,
+    priceLabel: 'Contact for pricing',
+  },
+  {
+    id: 'drivers-license-renewal',
+    title: "Driver's License Renewal / Reissue",
+    description: 'Renew or reissue your existing driver\'s license. Upload a photo of your expired license to get started.',
+    requirements: ['Upload picture of expired license'],
+    formFields: [
+      { name: 'licenseUpload', label: 'Expired License (photo)', type: 'file', required: true, accept: 'image/*,.pdf' },
+    ],
+    price: 0,
+    priceLabel: 'Contact for pricing',
+  },
+  {
+    id: 'license-reissue',
+    title: 'License Reissue / Correction',
+    description: 'Correct errors on your driver\'s license or apply for a reissue with updated information.',
+    formFields: [
+      { name: 'surnameOnLicense', label: 'Surname on License', type: 'text', required: true },
+      { name: 'firstNameOnLicense', label: 'First Name on License', type: 'text', required: true },
+      { name: 'dateOfBirth', label: 'Date of Birth', type: 'date', required: true },
+      { name: 'phone', label: 'Phone Number', type: 'tel', required: true },
+    ],
+    price: 0,
+    priceLabel: 'Contact for pricing',
+  },
+  {
+    id: 'driving-training',
+    title: 'Driving Training',
+    description: 'Professional driving lessons with certified instructors. Two-week program, one hour daily.',
+    notice: 'Duration: Two weeks · One hour per day · Certified instructors',
+    price: 0,
+    priceLabel: 'Contact for pricing',
+  },
+  {
+    id: 'dealer-plate',
+    title: 'Dealer Plate Number',
+    description: 'Official dealer plate number for vehicle dealerships.',
+    price: 0,
+    priceLabel: 'Contact for pricing',
+  },
+  {
+    id: 'driving-extract',
+    title: 'Driving Extract',
+    description: 'Obtain an official extract of your driving record.',
+    price: 0,
+    priceLabel: 'Contact for pricing',
+  },
+];
+
+export const getService = (id: string): Service | undefined =>
+  SERVICES.find((s) => s.id === id);
